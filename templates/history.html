@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block title %}History – MAD Social Media Agent{% endblock %}
+{% block page_title %}History{% endblock %}
+{% block content %}
+<div class="mx-auto" style="max-width: 1100px;">
+  <h1 class="mb-4 text-center gradient-title">� Post History</h1>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <a href="{{ url_for('index') }}" class="btn btn-outline-primary mb-4">← Back to Generator</a>
+
+  {% if posts %}
+    <div class="row">
+      {% for post in posts %}
+        <div class="col-md-6 mb-4">
+          <div class="card">
+            <img src="{{ url_for('generated_image', filename=post.image_filename) }}" class="card-img-top" alt="Post Image" style="height: 200px; object-fit: cover;">
+            <div class="card-body">
+              <h6 class="card-title">{{ post.headline }}</h6>
+              <p class="card-text">
+                <small class="text-muted">
+                  {{ post.channel.title() }} · {{ post.post_type.title() }}
+                  {% if post.topic %}· {{ post.topic }}{% endif %}
+                </small>
+              </p>
+              {% if post.caption %}
+                <p class="card-text"><small>{{ post.caption[:100] }}{% if post.caption|length > 100 %}...{% endif %}</small></p>
+              {% endif %}
+              {% if post.hashtags %}
+                <p class="card-text">
+                  <small class="text-primary">{{ post.hashtags | join(' ') }}</small>
+                </p>
+              {% endif %}
+              {% if post.cta %}
+                <p class="card-text">
+                  <small class="text-success"><strong>CTA:</strong> {{ post.cta }}</small>
+                </p>
+              {% endif %}
+              <div class="d-flex justify-content-between align-items-center">
+                <small class="text-muted">{{ post.created_at[:16].replace('T', ' ') }}</small>
+                <div>
+                  <span class="badge bg-secondary me-2">{{ post.status }}</span>
+      <button type="button" class="btn btn-outline-success btn-sm me-1 js-send-email" 
+        data-id="{{ post.id }}" data-title="{{ post.headline | e }}"
+        title="Send email for this post">
+                    📧
+                  </button>
+      <button type="button" class="btn btn-outline-danger btn-sm js-delete-post" 
+        data-id="{{ post.id }}" data-title="{{ post.headline | e }}"
+        title="Delete this post">
+                    🗑️
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="text-center">
+      <p class="lead">No saved posts found yet.</p>
+      <a href="{{ url_for('index') }}" class="btn btn-primary">Create Your First Post</a>
+    </div>
+  {% endif %}
+
+  <!-- Hidden forms for actions -->
+  <form id="deleteForm" method="POST" style="display: none;"></form>
+  <form id="emailForm" method="POST" style="display: none;"></form>
+
+</div>
+{% endblock %}

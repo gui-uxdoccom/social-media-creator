@@ -1,0 +1,30 @@
+# Web Framework
+Flask>=3.0.0
+
+# Environment Configuration
+python-dotenv>=1.0.0
+
+# AI/ML APIs
+openai>=1.0.0
+
+# HTTP Requests
+requests>=2.31.0
+
+# Image Processing
+Pillow>=10.0.0
+
+# Google Sheets Integration
+gspread>=6.0.0
+google-auth>=2.20.0
+google-auth-oauthlib>=1.0.0
+
+# Data Processing
+pandas>=2.0.0
+
+# Additional Dependencies
+urllib3>=2.0.0
+
+# Development/Testing (optional - uncomment if needed)
+# pytest>=7.0.0
+# black>=23.0.0
+# flake8>=6.0.0

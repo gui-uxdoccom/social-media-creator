@@ -1,0 +1,2 @@
+# This file ensures the images/export directory is tracked in git
+# while the actual generated images are ignored by .gitignore
